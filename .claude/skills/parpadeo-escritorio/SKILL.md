@@ -24,6 +24,21 @@ Si no se puede preguntar, ejecuta el diagnóstico del caso A; responde también 
 Causa de fondo: el compositor por GPU de Chromium choca con el driver o la pantalla
 (G-SYNC/FreeSync/VRR, HDR, frecuencias distintas entre monitores, MPO en NVIDIA/Intel).
 
+### Primera prueba: cerrar del todo y abrir desde el acceso directo
+
+Cerrar Claude también desde la bandeja del sistema (o matar `claude.exe` en el
+Administrador de tareas) y abrirlo con el acceso directo. Caso real (19/12/2026): con eso
+se arregló. Si funciona, es casi seguro una de estas dos cosas:
+
+- **Se abrió por otro camino que no lleva el arreglo**: el inicio automático con Windows o
+  el reinicio solo que hace la app tras actualizarse no usan los argumentos del acceso
+  directo. Mira los argumentos del acceso directo en el diagnóstico (sección 3): si lleva
+  banderas de GPU, ese es el arreglo de la otra vez, y la solución es quitar el inicio
+  automático de Claude o crear el lanzador propio (paso 5).
+- **El proceso de GPU de Chromium se quedó en mal estado** (tras suspender, cambiar de
+  monitor o actualizar el driver). Si vuelve a pasar sin haberse actualizado la app, ve a
+  los arreglos 1-3.
+
 ### Por qué el arreglo "se pierde" (lo más probable)
 
 La app se actualiza sola y **cambia de ruta en cada versión**
